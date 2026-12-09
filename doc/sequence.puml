@@ -1,0 +1,33 @@
+@startuml
+actor User
+
+create Gherkin
+User -> Gherkin: run gherkin
+
+Gherkin -> Gherkin: read feature
+
+Gherkin -> Website: request page
+return return page
+
+Gherkin -> LLM: send feature
+
+loop
+	LLM -> Gherkin: request tool
+
+	Gherkin -> Gherkin: exec tool
+
+	Gherkin -> Website: exec tool
+
+	Website -> Website: update state
+
+	Website --> Gherkin: return new state
+
+	Gherkin --> LLM: return tool result
+end
+
+LLM --> Gherkin: return test result
+
+Gherkin --> User: show result
+destroy Gherkin
+
+@enduml

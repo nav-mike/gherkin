@@ -1,8 +1,16 @@
 # Gherkin
 
+Gherkin is an AI agent for end-to-end testing web pages using gherkin features and selenium.
+
 TODO: Delete this and the text below, and describe your gem
 
 Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/gherkin`. To experiment with that code, run `bin/console` for an interactive prompt.
+
+## Project architecture
+
+### Sequence diagram
+
+![Sequence](https://github.com/nav-mike/gherkin/blob/main/doc/sequence.png "Sequence diagram")
 
 ## Installation
 

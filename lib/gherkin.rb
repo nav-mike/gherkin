@@ -4,5 +4,7 @@ require_relative "gherkin/version"
 
 module Gherkin
   class Error < StandardError; end
-  # Your code goes here...
+
+  def call
+  end
 end

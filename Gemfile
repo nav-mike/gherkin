@@ -9,7 +9,7 @@ gem "irb"
 gem "rake", "~> 13.0"
 
 gem "minitest", "~> 5.16"
-gem 'simplecov', require: false, group: :test
+gem "simplecov", require: false, group: :test
 
 gem "rubocop", "~> 1.21"
 gem "rubocop-minitest", require: false

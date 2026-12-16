@@ -6,6 +6,8 @@ module Gherkin
   # Parses command-line options for the Gherkin CLI
   class Options < Struct.new(:url, :feature, :api_key, :provider, :model, :help_requested)
     REQUIRED_PARAMS = %i[url feature api_key].freeze
+    DEFAULT_PROVIDER = "openrouter"
+    DEFAULT_MODEL = "nvidia/nemotron-3-ultra-550b-a55b:free"
 
     def initialize
       super(nil, nil, nil, nil, nil, false)
@@ -19,6 +21,12 @@ module Gherkin
 
     def validate
       REQUIRED_PARAMS.select { |param| send(param).nil? || send(param).empty? }
+    end
+
+    def apply_defaults
+      self.provider ||= DEFAULT_PROVIDER
+      self.model ||= DEFAULT_MODEL
+      self
     end
 
     def to_s

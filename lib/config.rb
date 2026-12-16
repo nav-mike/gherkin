@@ -1,11 +1,10 @@
 # frozen_string_literal: true
 
 module Gherkin
-  # Default configuration values for the CLI.
-  module Config
-    DEFAULTS = {
-      provider: "openrouter",
-      model: "nvidia/nemotron-3-ultra-550b-a55b:free"
-    }.freeze
+  # Resolved application configuration built from command-line options.
+  Config = Struct.new(:url, :feature, :api_key, :provider, :model, keyword_init: true) do
+    def to_s
+      members.map { |param| "#{param}: \"#{public_send(param)}\"" }.join("\n")
+    end
   end
 end

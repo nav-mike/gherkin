@@ -14,19 +14,13 @@ module Gherkin
     options = Gherkin::Options.new.parse(args)
     return puts(options.help_text) if options.help_requested
 
-    apply_defaults(options)
+    options.api_key ||= ENV.fetch("GHERKIN_API_KEY", nil)
+    options.apply_defaults
     missing = options.validate
     return warn_and_exit(missing) if missing.any?
 
-    puts options
+    puts Config.new(**options.to_h.slice(:url, :feature, :api_key, :provider, :model))
   end
-
-  def self.apply_defaults(options)
-    options.provider ||= Config::DEFAULTS[:provider]
-    options.model ||= Config::DEFAULTS[:model]
-    options.api_key ||= ENV.fetch("GHERKIN_API_KEY", nil)
-  end
-  private_class_method :apply_defaults
 
   def self.warn_and_exit(missing)
     warn missing.map { |param| "Param #{param} is missed" }.join("\n")

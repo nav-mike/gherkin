@@ -15,7 +15,7 @@ describe Gherkin do
   end
 
   it "prints options with defaults and the API key from the environment" do
-    previous_api_key = ENV["GHERKIN_API_KEY"]
+    previous_api_key = ENV.fetch("GHERKIN_API_KEY", nil)
     ENV["GHERKIN_API_KEY"] = "environment-secret"
 
     stdout, stderr = capture_io do

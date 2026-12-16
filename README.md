@@ -49,8 +49,9 @@ gherkin --url="https://www.selenium.dev/selenium/web/web-form.html" \
 
 The provider defaults to `openrouter`, and the model defaults to
 `nvidia/nemotron-3-ultra-550b-a55b:free`. Override either with `--provider` or
-`--model`. Run `gherkin --help` to see the available options. This CLI currently
-prints the resolved configuration; running the feature is not implemented yet.
+`--model`. Run `gherkin --help` to see the available options. The CLI currently
+prints the feature file contents; it does not execute the feature yet. Missing
+or empty feature files are reported as errors.
 
 ## Development
 

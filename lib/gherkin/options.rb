@@ -29,10 +29,6 @@ module Gherkin
       self
     end
 
-    def to_s
-      members[0..-2].map { |param| "#{param}: \"#{send(param)}\"" }.join("\n")
-    end
-
     def help_text
       @help_text ||= build_parser.help
     end

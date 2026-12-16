@@ -7,13 +7,17 @@ describe Gherkin::Options do
     @options = Gherkin::Options.new
   end
 
-  it "starts with empty values and help disabled" do
+  it "starts empty with help disabled, then applies provider and model defaults" do
     _(@options.url).must_be_nil
     _(@options.feature).must_be_nil
     _(@options.api_key).must_be_nil
     _(@options.provider).must_be_nil
     _(@options.model).must_be_nil
     _(@options.help_requested).must_equal false
+    @options.apply_defaults
+
+    _(@options.provider).must_equal "openrouter"
+    _(@options.model).must_equal "nvidia/nemotron-3-ultra-550b-a55b:free"
   end
 
   it "parses supported command line options" do
@@ -53,23 +57,6 @@ describe Gherkin::Options do
     @options.api_key = "secret"
 
     _(@options.validate).must_equal [:url]
-  end
-
-  it "formats option values without including the help flag" do
-    @options.url = "https://example.com"
-    @options.feature = "login.feature"
-    @options.api_key = "secret"
-    @options.provider = "openai"
-    @options.model = "gpt-test"
-    @options.help_requested = true
-
-    _(@options.to_s).must_equal <<~TEXT.chomp
-      url: "https://example.com"
-      feature: "login.feature"
-      api_key: "secret"
-      provider: "openai"
-      model: "gpt-test"
-    TEXT
   end
 
   it "provides help text with the usage and available options" do

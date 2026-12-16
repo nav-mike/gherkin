@@ -30,7 +30,27 @@ gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
 
 ## Usage
 
-TODO: Write usage instructions here
+Run Gherkin with a page URL and a feature file:
+
+```bash
+gherkin --url="https://www.selenium.dev/selenium/web/web-form.html" \
+  --feature="features/check_title.feature" \
+  --api_key="openrouter-api-key"
+```
+
+Set `GHERKIN_API_KEY` in the environment to provide the API key without the
+`--api_key` option:
+
+```bash
+export GHERKIN_API_KEY="openrouter-api-key"
+gherkin --url="https://www.selenium.dev/selenium/web/web-form.html" \
+  --feature="features/check_title.feature"
+```
+
+The provider defaults to `openrouter`, and the model defaults to
+`nvidia/nemotron-3-ultra-550b-a55b:free`. Override either with `--provider` or
+`--model`. Run `gherkin --help` to see the available options. This CLI currently
+prints the resolved configuration; running the feature is not implemented yet.
 
 ## Development
 

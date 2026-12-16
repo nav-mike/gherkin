@@ -1,6 +1,6 @@
 # Run the gherkin app
 
-> **Document Status:** In progress
+> **Document Status:** Done
 > **Last Updated:** [09-12-2026] 
 
 ---

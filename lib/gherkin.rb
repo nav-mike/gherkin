@@ -2,16 +2,12 @@
 
 require_relative "gherkin/version"
 require_relative "gherkin/options"
+require_relative "config"
 
 # Main module for the Gherkin CLI application
 module Gherkin
   # Base error class for Gherkin
   class Error < StandardError; end
-
-  DEFAULTS = {
-    provider: "openrouter",
-    model: "nvidia/nemotron-3-ultra-550b-a55b:free"
-  }.freeze
 
   # Entry point for the CLI
   def self.call(args = ARGV)
@@ -26,8 +22,8 @@ module Gherkin
   end
 
   def self.apply_defaults(options)
-    options.provider ||= DEFAULTS[:provider]
-    options.model ||= DEFAULTS[:model]
+    options.provider ||= Config::DEFAULTS[:provider]
+    options.model ||= Config::DEFAULTS[:model]
     options.api_key ||= ENV.fetch("GHERKIN_API_KEY", nil)
   end
   private_class_method :apply_defaults

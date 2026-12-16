@@ -16,6 +16,11 @@ Gherkin is a Ruby gem and CLI tool. It is an AI agent that runs end-to-end tests
 - `bundle exec rubocop` — lint. Add `-a` to apply safe autocorrections.
 - `bin/console` — open IRB with the gem loaded.
 
+## Task workflow
+
+- After completing a task, run the relevant tests and the linter (`bundle exec rake test` and `bundle exec rubocop`). Report any checks that could not be run or that failed.
+- Never create a commit. For large tasks, make the work in small, atomic changes so each part is easy to review; leave committing to the user.
+
 ## Toolchain and conventions
 
 - Ruby `>= 4.0` (see `gherkin.gemspec` and `TargetRubyVersion` in `.rubocop.yml`).
